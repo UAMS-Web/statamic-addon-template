@@ -25,6 +25,9 @@ class ServiceProvider extends AddonServiceProvider
      */
     // A property default holds no executable line, so coverage reports each item as uncovered
     // although tests/Unit/ViteBuildTest.php pins the whole array against vite.config.js.
+    // The one marker below removes all four item mutants, for that one reason.
+    // check-mutate-ignore-breadth reports a marker that removes more than one, so it is recorded
+    // in tests/mutate-ignore-breadth.baseline.json; remove that entry when the marker goes.
     // @pest-mutate-ignore: RemoveArrayItem
     protected $vite = [
         'input' => [

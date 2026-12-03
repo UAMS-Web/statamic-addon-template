@@ -29,7 +29,7 @@ abstract class TestCase extends AddonTestCase
      * takes a file lock in the `outpost` cache store. Statamic's `AddonTestCase`
      * points that store at one directory for every worker, so on Windows a worker
      * opening the lock file while another holds it fails with "Permission denied",
-     * failing whichever test was rendering a page (#126). A directory per worker
+     * failing whichever test was rendering a page (UAMS-Web/aether-multisite-forms#126). A directory per worker
      * keeps the lock and the cached response apart, and still keeps the response
      * between tests, so the check does not reach the network on every test.
      *

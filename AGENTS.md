@@ -2,7 +2,7 @@
 
 This file is the single source of agent instructions for this repository. Claude Code, Cursor and Codex all read it directly; there is no `CLAUDE.md`, because Claude Code reads `AGENTS.md` only when `CLAUDE.md` is absent. Put instructions here, never in a `CLAUDE.md`.
 
-Everything above the generated section belongs to this repository and is edited here. The generated section is written by the sync from `UAMS-Web/uams-claude-skills`, once this repository is onboarded to it; edit the shared skills and rules there. Until then there is no generated section, and the sync inserts one after this introduction.
+Everything above the generated section belongs to this repository and is edited here. The generated section is written by the sync from `UAMS-Web/uams-claude-skills`, once this repository is onboarded to it; edit the shared skills and rules there. A repository generated from this template starts with a copy of the generated section and the synced files, and gets no updates to them until it is added to the sync manifest there; its first sync then rewrites them.
 
 <!-- uams-claude-skills:begin -->
 ## Shared skills and rules
@@ -67,5 +67,4 @@ A Statamic add-on (`uams-web/statamic-addon-template`, namespace `UAMSWeb\AddonT
 
 ### Repository skills
 
-- [`github-wiki`](.claude/skills/github-wiki/SKILL.md): planning, writing and publishing the GitHub wiki. It belongs to this repository; the sync leaves it alone.
-- [`marketplace-review`](.claude/skills/marketplace-review/SKILL.md): Statamic's own review of an add-on against its [marketplace submission guidelines](https://statamic.com/marketplace/submission-guidelines). It is Statamic's file, kept byte-identical to [the download](https://statamic.com/downloads/marketplace-review/SKILL.md) (policy revision 2026-09-14, SHA-256 `30289fc818f0cdea540c6f054a0024ed9b60c1e6aa4a51cf345909d39461b8c6`), in `.claude/skills/` and in `.agents/skills/`, where the guidelines say to save it. Replace both copies with a fresh download rather than editing either.
+None. Every skill in `.claude/skills/` and `.agents/skills/` is delivered by the sync, listed in [`.claude/sync-manifest.jsonc`](.claude/sync-manifest.jsonc), so none is edited here. That includes [`github-wiki`](.claude/skills/github-wiki/SKILL.md) and [`marketplace-review`](.claude/skills/marketplace-review/SKILL.md), Statamic's review of an add-on against its [marketplace submission guidelines](https://statamic.com/marketplace/submission-guidelines).
