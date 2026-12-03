@@ -2,6 +2,9 @@
 /**
  * Report a closing directive formed ACROSS a line break, which nobody wrote (#2464).
  *
+ * The numbers in this file that name no repository, in the comments and in the quoted instance,
+ * apart from the one that only shows the syntax, are issues and pull requests of `UAMS-Web/uams-statamic-archive`.
+ *
  * A newline is whitespace to GitHub's closing-keyword parser. So a line ending
  * in `closed` followed by a line beginning with `#2241` is read as the literal
  * directive `closed #2241`, and merging the text closes that issue. No author

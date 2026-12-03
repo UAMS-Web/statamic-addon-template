@@ -1,5 +1,8 @@
 // Coverage for the decision-log order checker (#2275).
 //
+// The numbers in this file that name no repository are those of `UAMS-Web/uams-statamic-archive`, except the
+// `#1234` in a fixture, which stands for no issue.
+//
 // The checker went into the `encoding` job of both CI definitions with no test
 // (#2257), while twelve sibling scripts in this directory carry one. `encoding`
 // chain-gates eight downstream jobs, so it sits upstream of most of the suite.

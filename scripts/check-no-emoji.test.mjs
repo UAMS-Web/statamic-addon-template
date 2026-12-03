@@ -3,7 +3,7 @@ import { isEmoji, scanText, ALLOWED, EXCLUDED, RANGES } from './check-no-emoji.m
 
 const cp = (codePoint) => String.fromCodePoint(codePoint)
 
-// #2234. The rule this guards is documented in .claude/rules/no-emoji-in-durable-records.md;
+// UAMS-Web/uams-statamic-archive#2234. The rule this guards is documented in .claude/rules/no-emoji-in-durable-records.md;
 // what these pin is the boundary it draws, which is a LIST rather than an interval. A range
 // wide enough to catch every real emoji also swallows two typographic marks that are
 // legitimate test data elsewhere in the estate, and no interval separates them.

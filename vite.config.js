@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import laravel from 'laravel-vite-plugin'
 import statamic from '@statamic/cms/vite-plugin'
 
-// Builds the add-on's Control Panel assets (#15). The `input` and `publicDirectory` here must
+// Builds the add-on's Control Panel assets (UAMS-Web/aether-multisite-forms#15). The `input` and `publicDirectory` here must
 // match the `$vite` property on `src/ServiceProvider.php`; Statamic reads the manifest this
 // writes to find the hashed files. The output is committed, because a Composer install does
 // not run npm.

@@ -189,8 +189,8 @@ fwrite(
     STDERR,
     "\nA skip above baseline means the band tested LESS than it should have and would "
     .'otherwise have reported PASS. Find why the test stopped running (a starved Stache '
-    .'worker per #1740, an uninitialized content/ submodule, a guard firing on a lookup '
-    ."that should have resolved per #1738) before touching {$baselinePath}.\n"
+    .'worker per UAMS-Web/uams-statamic-archive#1740, an uninitialized content/ submodule, a guard firing on a lookup '
+    ."that should have resolved per UAMS-Web/uams-statamic-archive#1738) before touching {$baselinePath}.\n"
 );
 
 exit(1);

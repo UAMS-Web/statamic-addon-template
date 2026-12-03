@@ -63,8 +63,8 @@ declare(strict_types=1);
 /**
  * The committed share ceilings, in percent of a band's summed class time, per band.
  *
- * PLACEHOLDER, NOT MEASURED. This add-on has two tests, so one class is most of the band by
- * construction and any share ceiling below 100 would fail on a healthy run. 100.0 makes the
+ * PLACEHOLDER, NOT MEASURED. The suite has only a few test classes, so one class can be a large
+ * share of the band by construction and a low share ceiling could fail on a healthy run. 100.0 makes the
  * share check inert until the suite is big enough for a share to mean something; the absolute
  * backstop below is the live check meanwhile. When the suite has a dozen or so classes, take a
  * few rounds of `--log-junit` readings (one quiet, one under load), set each ceiling well above
@@ -281,10 +281,10 @@ foreach (array_slice($totals, 0, 5, true) as $class => $seconds) {
 fwrite(
     STDERR,
     "\nparatest distributes by CLASS, so the band cannot finish sooner than its largest "
-    .'one  -  a class this size bounds the whole run while the other workers idle (#1797 '
+    .'one  -  a class this size bounds the whole run while the other workers idle (UAMS-Web/uams-statamic-archive#1797 '
     .'found one at 1085.3s of a 1306s band). Split the class rather than raising a '
     .'ceiling in scripts/check-slowest-class.php. A share is load-invariant, so a share '
-    .'failure is a property of the change, not of a busy host (#2530). '
+    .'failure is a property of the change, not of a busy host (UAMS-Web/uams-statamic-archive#2530). '
     .'`vendor/bin/pest --update-shards` writes a per-class profile to diagnose it, but '
     .'note it runs the suite functionally at roughly 4x the CPU, so it is the follow-up '
     ."diagnostic and never a band time.\n"

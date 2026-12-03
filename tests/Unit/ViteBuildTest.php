@@ -8,7 +8,7 @@ use UAMSWeb\AddonTemplate\ServiceProvider;
 /**
  * The Control Panel build: the provider's `$vite` property, `vite.config.js`,
  * the entry sources and the committed manifest must all describe the same
- * files (#15).
+ * files (UAMS-Web/aether-multisite-forms#15).
  *
  * @command  vendor/bin/pest tests/Unit/ViteBuildTest.php
  */

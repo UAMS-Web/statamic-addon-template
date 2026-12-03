@@ -1,5 +1,8 @@
 // Coverage for the cross-line closing-directive checker (#2464).
 //
+// The numbers in this file that name no repository, in the comments, test names and fixtures, are
+// those of `UAMS-Web/uams-statamic-archive`.
+//
 // These spawn the real script rather than importing the predicate, because what
 // a caller consumes is the EXIT CODE and nothing else - 0 clean, 1 findings, 2
 // cannot run. A test of the exported matcher alone would assert the thing no
