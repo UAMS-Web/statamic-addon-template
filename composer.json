@@ -32,7 +32,7 @@
     },
     "extra": {
         "statamic": {
-            "name": "Addon Template",
+            "name": "Statamic Addon Template",
             "description": "Replace this description when you start an add-on from the template."
         },
         "laravel": {
