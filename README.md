@@ -1,6 +1,6 @@
 # Statamic add-on template
 
-The starting point for new UAMS Statamic add-ons. It is a GitHub template repository: generate a new repository from it, then follow the steps below. It was extracted from [`UAMS-Web/statamic-multisite-forms`](https://github.com/UAMS-Web/statamic-multisite-forms) and holds only the generic parts, with none of that add-on's code or documentation.
+The starting point for new UAMS Statamic add-ons. It is a GitHub template repository: generate a new repository from it, then follow the steps below. It was extracted from [`UAMS-Web/aether-multisite-forms`](https://github.com/UAMS-Web/aether-multisite-forms) and holds only the generic parts, with none of that add-on's code or documentation.
 
 ## What is in it
 
@@ -13,7 +13,7 @@ The starting point for new UAMS Statamic add-ons. It is a GitHub template reposi
 - `docs/DECISIONS.md`, the decision log, with the log's rules.
 - A wiki skeleton in `docs/wiki/` (Home, sidebar, footer, and one skeleton page per page shape), and the `publish-wiki.yml` workflow that publishes it on each release.
 - `AGENTS.md`, the agent instructions.
-- A copy of the synced files (the rules and skills in `.agents/`, `.claude/` and `.cursor/`, `.claude/sync-manifest.jsonc`, `.github/workflows/synced-checks.yml`, and the generated section of `AGENTS.md`), as the template's last sync left them. The `github-wiki` and `marketplace-review` skills are among them. See [Onboard to the sync](#3-onboard-to-the-sync).
+- A copy of the synced files (the rules and skills in `.agents/`, `.claude/` and `.cursor/`, `.claude/sync-manifest.jsonc`, `.github/workflows/synced-checks.yml`, and the generated section of `AGENTS.md`; also the parts of `CONTRIBUTING.md`, `.claude/settings.json`, `.github/` and the root spell-check files that the sync writes), as the template's last sync left them. The `github-wiki` and `marketplace-review` skills are among them. See [Onboard to the sync](#3-onboard-to-the-sync).
 - `docs/DEVELOPMENT.md` (developing against a host), `docs/SUBMISSION.md` (the Packagist and Marketplace checklist), a placeholder `config/statamic-addon-template.php`, and the tests that pin the README and `composer.json` (`tests/Unit/ReadmeTest.php`, `tests/Unit/SubmissionReadinessTest.php`) and a host-bound smoke test (`tests/Feature/HostRegistersAddonTest.php`).
 
 ## What is deliberately left out
@@ -39,16 +39,17 @@ Developing against a host application is covered in [the development guide](docs
    ```
 
    - `composer.json`: `name`, `description`, `keywords`, `homepage`, `support`, the two `psr-4` namespaces, `extra.statamic` and `extra.laravel.providers`. Set `extra.statamic.name` to the add-on's own display name: the template's `Statamic Addon Template` is the template's name, and an add-on does not keep it.
-   - `package.json`: `name`.
+   - `package.json`: `name`, and the two `name` fields near the top of `package-lock.json`, which the command above leaves out.
    - The `UAMSWeb\AddonTemplate` namespace in `src/` and `tests/`. Make it `UAMSWeb\Aether\<Product>`, or `UAMSWeb\Aether\<Family>\<Product>` where a family groups packages: every add-on in the Aether ecosystem sits under `UAMSWeb\Aether\`. The level stays `UAMSWeb\<Product>` only for an add-on outside that ecosystem, and the family level is optional there too. The `autoload.psr-4` key maps that whole prefix to `src/` ([PSR-4](https://www.php-fig.org/psr/psr-4/) allows a prefix of any depth), so the files under `src/` do not move when the prefix changes. A prefix has one owner or none, and two packages never map the same one. Neither `UAMSWeb\Aether\` nor a family level that no package owns is mapped by anyone: `UAMSWeb\Aether\Forms\Settings\` and `UAMSWeb\Aether\Forms\Multisite\` are two packages' keys, and no package maps `UAMSWeb\Aether\Forms\`. A package may instead own its prefix with a companion nested inside it: one package maps `UAMSWeb\Aether\People\` and another maps `UAMSWeb\Aether\People\ListingsManagement\`. Composer picks the longest matching prefix, so a nested prefix works only when the outer package has no directory under `src/` named after the inner one (here, no `src/ListingsManagement/` in the `UAMSWeb\Aether\People\` package).
    - `tests/Integration/ServiceProviderTest.php`: the package name.
    - `config/statamic-addon-template.php`: rename it to the add-on's handle (the package name without its vendor), and the tag in `tests/Integration/ServiceProviderTest.php` and `docs/DEVELOPMENT.md`. Delete it and its test if the add-on has no settings.
-   - `AGENTS.md`: the "About this repository" paragraph. A hit inside a generated section (`AGENTS.md`, `CONTRIBUTING.md`) or in the security link of `.github/ISSUE_TEMPLATE/config.yml` is left for the first sync to rewrite.
-   - `CONTRIBUTING.md`: the title above the generated section.
+   - `AGENTS.md`: the title and the "About this repository" paragraph.
+   - `CONTRIBUTING.md`: the title.
+   - `.github/ISSUE_TEMPLATE/config.yml`: leave the security link, which the first sync rewrites.
    - `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`: the package name, and the host's name.
    - `tests/Feature/HostRegistersAddonTest.php`: the namespace and package name.
    - `docs/wiki/`: every page, and the repository name and version in `_Footer.md`, `_Sidebar.md` and `Home.md`.
-   - `.github/pull_request_template.md` and the header of `.github/workflows/ci.yml`: the repository name. Keep the `RUN_REMOTE_CI` gate on every job: a generated add-on is public, where it does nothing while the variable is unset, and `scripts/remote-ci-gate.test.mjs` fails if a job lacks it.
+   - `.github/workflows/ci.yml`: keep the `RUN_REMOTE_CI` gate on every job: a generated add-on is public, where it does nothing while the variable is unset, and `scripts/remote-ci-gate.test.mjs` fails if a job lacks it.
 3. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.35 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
 4. Replace the seed entry in `docs/DECISIONS.md` with the add-on's own first decision, or keep it and add yours after it. The decision-log guard needs at least one entry.
 5. Run `composer install`, which installs the dependencies, applies the patches in `patches.json` and sets `core.hooksPath` to `.githooks`. Then run `composer update --lock` if `composer.lock` needs to follow the new name.
@@ -63,7 +64,7 @@ The `checks` call in `ci.yml` passes `mutate: false`. The template's `src/` hold
 
 ### 3. Onboard to the sync
 
-Add the repository to `shared/manifest.json` in `UAMS-Web/uams-claude-skills`, with the profiles `core`, `php`, `pest`, `laravel`, `laravel-package`, `statamic`, `statamic-package`, `tests` and `quality`, following that repository's `shared/README.md` ("Adding a repository"). The sync then opens a pull request that brings the copies the add-on started with up to date: the files in `.claude/`, `.agents/` and `.cursor/`, and the generated section of `AGENTS.md`. Until it merges, the copies are the template's, so do not edit them.
+Add the repository to `shared/manifest.json` in `UAMS-Web/uams-claude-skills`, with the profiles `core`, `php`, `pest`, `laravel`, `laravel-package`, `statamic`, `statamic-package`, `tests` and `quality`, following that repository's `shared/README.md` ("Adding a repository"). Once the manifest change has merged and the sync has been run for the add-on, it opens a pull request that brings the copies the add-on started with up to date. A public add-on is skipped until its entry has `publicReviewed: true`. The synced copies are never edited in the add-on, before that pull request or after it.
 
 There is nothing to restore by hand afterwards. The sync delivers `.github/workflows/synced-checks.yml`, which carries the `Synced files (no hand-edited rules or skills)` and `Mutation instrument (a mutant child can launch)` jobs. Do not copy either job into `ci.yml`: two jobs under one name report one check. This template's `ci.yml` has neither job, and a `composer test:mutation-instrument` script is optional: define one only to scope the probe to the suites the add-on's own mutation run uses, and the delivered workflow then runs it in place of the delivered script.
 
