@@ -74,6 +74,10 @@ jobs:
       linux-only: true
       mutate: false
       mutate-paths: src
+      # Reports, per test file a pull request changes, how it fares against the base branch's
+      # source. It never gates. `tests/Unit` boots nothing; no other directory is measured yet.
+      changed-tests: true
+      changed-tests-paths: tests/Unit
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
