@@ -51,6 +51,7 @@ it('names and describes itself for the Control Panel', function (): void {
         ->and($extra['laravel']['providers'] ?? [])->not->toBeEmpty();
 });
 
+// Temporary line, reverted before merge.
 it('ships the checklist the readiness fields come from', function (): void {
     expect(dirname(__DIR__, 2).'/docs/SUBMISSION.md')->toBeFile();
 });
