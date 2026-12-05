@@ -1,4 +1,4 @@
-Written against v1.5.0.
+Written against v1.6.0.
 
 <The situation, in a sentence.>
 
