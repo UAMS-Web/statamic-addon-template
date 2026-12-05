@@ -83,18 +83,19 @@ it('points the development guide at the README paragraph on the namespace', func
         ->toContain('(../README.md#1-generate-and-rename)');
 });
 
-it('says the sync delivers the synced-files and mutation-instrument jobs and asks for no restore', function (): void {
-    // Expect the delivery to be named, with both job names
-    expect(readmeText())->toContain('The sync delivers `.github/workflows/synced-checks.yml`')
-        ->and(readmeText())->toContain('`Synced files (no hand-edited rules or skills)`')
-        ->and(readmeText())->toContain('`Mutation instrument (a mutant child can launch)`')
+it('says the sync delivers the mutation-instrument job, the shared chain runs the synced-files check, and no restore is needed', function (): void {
+    // Expect the delivered file to be named with its one job
+    expect(readmeText())->toContain('The sync delivers `.github/workflows/synced-checks.yml`, which carries the `Mutation instrument (a mutant child can launch)` job.')
+        // Expect the synced-files check to be placed in the chain, not in the delivered file
+        ->and(readmeText())->toContain('The synced-files check is not in that file: the shared chain that `ci.yml` calls runs it')
+        ->and(readmeText())->toContain('`checks / Synced files (no hand-edited rules or skills) (<operating system>)`')
         // Expect the old hand restore to be gone, and the warning against a second copy to stay
         ->and(readmeText())->not->toContain('restore what depends on them')
         ->and(readmeText())->not->toContain('Add each restored job')
-        ->and(readmeText())->toContain('Do not copy either job into `ci.yml`');
+        ->and(readmeText())->toContain('Do not copy either check into `ci.yml` as a job of its own');
 });
 
-it('carries neither delivered job in ci.yml', function (): void {
+it('carries neither check as a job of its own in ci.yml', function (): void {
     // Read the template's own workflow
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 
