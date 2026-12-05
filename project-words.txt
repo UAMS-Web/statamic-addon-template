@@ -30,9 +30,12 @@ phpcs
 phpstan
 phpunit
 phpversion
+relitigating
 sprintf
 Statamic
 strtolower
+Testbench
 UAMS
+vitest
 wcag
 worktrees
