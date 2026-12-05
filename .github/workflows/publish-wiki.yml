@@ -53,3 +53,4 @@ jobs:
         with:
           path: docs/wiki
           disable-empty-commits: true
+          dry-run: true
