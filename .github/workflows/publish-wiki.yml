@@ -42,7 +42,6 @@ jobs:
       # The tag name goes through `env`, because a tag name can carry shell syntax. On a manual
       # run it is empty and the highest version tag stands in.
       - name: Check the pages are current
-        if: ${{ !github.event.repository.is_template }}
         env:
           RELEASE: ${{ github.event.release.tag_name }}
         run: node .claude/skills/github-wiki/scripts/check-wiki-current.mjs --require-release --release "$RELEASE"
