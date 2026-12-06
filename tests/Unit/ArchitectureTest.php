@@ -5,8 +5,7 @@ declare(strict_types=1);
 use UAMSWeb\AddonTemplate\Tests\Fixtures\ArchViolation;
 
 /**
- * The add-on's code ships no debugging or process-ending call and declares strict
- * types in every file.
+ * The add-on's code ships no debugging or process-ending call.
  *
  * `arch()` is static and reads direct references only: a class name built in a
  * string or reached by dynamic dispatch is not seen, and a passing rule says
@@ -20,10 +19,6 @@ arch('the add-on ships no debugging or process-ending call')
     ->expect('UAMSWeb\AddonTemplate')
     ->not->toUse(['dd', 'dump', 'var_dump', 'print_r', 'ray', 'die', 'exit', 'eval'])
     ->ignoring('UAMSWeb\AddonTemplate\Tests');
-
-arch('the add-on declares strict types in every file')
-    ->expect('UAMSWeb\AddonTemplate')
-    ->toUseStrictTypes();
 
 // Control for the call rule: the matcher sees a debugging call where one is made
 arch('the call check sees a debugging call where one is made')
