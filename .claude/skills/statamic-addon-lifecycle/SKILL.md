@@ -79,9 +79,9 @@ follow for the command, and this section is corrected.
    given it prepares the manifest change and stops.
 7. **Session.** After the sync's pull request merges, check what it delivered against the README's
    section 3: the rules and skills, the generated section of `AGENTS.md`, and
-   `.github/workflows/synced-checks.yml`, which carries the mutation-instrument job. Nothing is
+   `.github/workflows/synced-checks.yml`, which carries the mutation-instrument and registered-patches jobs. Nothing is
    restored by hand: the synced-files check runs in the shared chain the template's `ci.yml`
-   calls, which leaves the mutation-instrument job out on purpose, and a copy of either job in it
+   calls, which has no mutation-instrument job, and a copy of a job that already runs elsewhere
    runs the same check twice.
 8. **Session.** Run the add-on's own gate once, from a clean clone, before the first feature is
    written. A skeleton that does not pass its own gate has a placeholder left over.

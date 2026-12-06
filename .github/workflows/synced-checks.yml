@@ -3,8 +3,8 @@ name: Synced checks
 # cspell:ignore shivammathur
 
 # Delivered by the sync, not copied by hand. The sync writes this file into every target that
-# takes the `statamic-package` profile and rewrites it on every run when it differs, so the job
-# below exists from a repository's first sync and cannot drift from the files it checks.
+# takes the `statamic-package` profile and rewrites it on every run when it differs, so the jobs
+# below exist from a repository's first sync and cannot drift from the files they check.
 # A hand edit is overwritten by the next sync: change the template in UAMS-Web/uams-claude-skills,
 # `shared/.claude/skills/synced-files/templates/synced-checks.yml`, and let the sync bring it.
 #
@@ -16,17 +16,23 @@ name: Synced checks
 #   composer script runs that script instead, which is how it scopes the probe child to the
 #   suites its own mutation run uses (UAMS-Web/uams-claude-skills#463).
 #
+# - `Registered patches (every declared patch is recorded)` runs the upstream-patch-lifecycle
+#   skill's check, which fails, naming each patch file, when a locked `uams-web/patches-*` package
+#   declares a patch that `patches.lock.json` does not record. Such a patch is not applied, and
+#   `composer install` still succeeds. The job reads the committed lock files and installs nothing,
+#   and passes a repository that locks no patches package (UAMS-Web/uams-claude-skills#1060).
+#
 # The synced-files check is not here. The shared chain runs it, in the `synced-files` job of the
 # reusable workflow a repository's `ci.yml` calls, and that job reports into the chain's result
 # (UAMS-Web/uams-claude-skills#1040). A `statamic-package` target that does not call the chain has
 # no synced-files check in Actions until it does, or carries the job in a workflow of its own.
 #
-# The job here is not a required-status-check context by this workflow's say: whether a ruleset
-# names it is each repository's setting. Job names must stay unique across the workflows in a
-# repository: remove a repository's own copy of this job from its `ci.yml`, or two jobs report
+# The jobs here are not required-status-check contexts by this workflow's say: whether a ruleset
+# names one is each repository's setting. Job names must stay unique across the workflows in a
+# repository: remove a repository's own copy of a job from its `ci.yml`, or two jobs report
 # under one name.
 #
-# Gated on RUN_REMOTE_CI like the rest of CI: the job carries
+# Gated on RUN_REMOTE_CI like the rest of CI: each job carries
 # `if: vars.RUN_REMOTE_CI != 'false'`, so a private repository, where the variable is `false`,
 # skips it before a runner is dispatched and bills no minutes, and a public repository, where
 # the variable is unset, runs it as before. A skipped job reports `skipped`, and GitHub counts a
@@ -80,3 +86,17 @@ jobs:
           else
             php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php
           fi
+
+  registered-patches:
+    name: Registered patches (every declared patch is recorded)
+    if: vars.RUN_REMOTE_CI != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - run: node .claude/skills/upstream-patch-lifecycle/scripts/check-registered-patches.mjs
