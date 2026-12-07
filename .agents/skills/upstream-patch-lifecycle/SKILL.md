@@ -101,7 +101,11 @@ It exits 0 when every declared patch is recorded, 1 when one is missing or the l
 and 2 when it could not answer (a control failed, or a file is not JSON). The shared `local-ci` runner runs it on its own
 as the `patches-registered` job whenever `composer.lock` locks a `uams-web/patches-*` package, with
 no `local-ci.json` entry; `"registeredPatches": false` in `local-ci.json` turns that off
-(UAMS-Web/uams-claude-skills#768, UAMS-Web/uams-claude-skills#770).
+(UAMS-Web/uams-claude-skills#768, UAMS-Web/uams-claude-skills#770). In Actions, the
+`synced-checks.yml` workflow the sync writes into a `statamic-package` repository runs it on every
+pull request (UAMS-Web/uams-claude-skills#1060). The shared reusable chain also runs it, as a step of
+its `synced-files` job, for a caller whose pin carries that step (UAMS-Web/uams-claude-skills#1064).
+A repository with none of the three runs it only where it carries a step of its own.
 
 ---
 
