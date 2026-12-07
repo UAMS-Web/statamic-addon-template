@@ -1,4 +1,4 @@
-Written against v1.6.0.
+Written against v1.6.1.
 
 <What this area is for.>
 
