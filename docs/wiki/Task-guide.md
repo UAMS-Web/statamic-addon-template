@@ -1,5 +1,3 @@
-Written against v1.6.1.
-
 <The situation, in a sentence.>
 
 ## Steps

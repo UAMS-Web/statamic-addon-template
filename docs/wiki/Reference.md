@@ -1,5 +1,3 @@
-Written against v1.6.1.
-
 <What this area is for.>
 
 | Key | Values | Default | Effect |

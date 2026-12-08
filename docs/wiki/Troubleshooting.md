@@ -1,5 +1,3 @@
-Written against v1.6.1.
-
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [A symptom as the reader meets it](#a-symptom-as-the-reader-meets-it)
