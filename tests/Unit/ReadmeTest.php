@@ -83,25 +83,30 @@ it('points the development guide at the README paragraph on the namespace', func
         ->toContain('(../README.md#1-generate-and-rename)');
 });
 
-it('says the sync delivers the mutation-instrument job, the shared chain runs the synced-files check, and no restore is needed', function (): void {
+it('says the sync delivers the registered-patches job, the chain runs the synced-files and mutation-instrument checks, and no restore is needed', function (): void {
     // Expect the delivered file to be named with its one job
-    expect(readmeText())->toContain('The sync delivers `.github/workflows/synced-checks.yml`, which carries the `Mutation instrument (a mutant child can launch)` job.')
-        // Expect the synced-files check to be placed in the chain, not in the delivered file
-        ->and(readmeText())->toContain('The synced-files check is not in that file: the shared chain that `ci.yml` calls runs it')
+    expect(readmeText())->toContain('The sync delivers `.github/workflows/synced-checks.yml`, which carries the `Registered patches (every declared patch is recorded)` job.')
+        // Expect both other checks to be placed in the chain, not in the delivered file
+        ->and(readmeText())->toContain('The synced-files and mutation-instrument checks are not in that file: the shared chain that `ci.yml` calls runs them')
         ->and(readmeText())->toContain('`checks / Synced files (no hand-edited rules or skills) (<operating system>)`')
+        // Expect the instrument check to be tied to the mutation job, which this template turns off
+        ->and(readmeText())->toContain('so a caller passing `mutate: false`, as this template does, skips it')
+        ->and(readmeText())->not->toContain('Mutation instrument (a mutant child can launch)')
         // Expect the old hand restore to be gone, and the warning against a second copy to stay
         ->and(readmeText())->not->toContain('restore what depends on them')
         ->and(readmeText())->not->toContain('Add each restored job')
-        ->and(readmeText())->toContain('Do not copy either check into `ci.yml` as a job of its own');
+        ->and(readmeText())->toContain('Do not copy any of these checks into `ci.yml` as a job of its own');
 });
 
-it('carries neither check as a job of its own in ci.yml', function (): void {
+it('carries none of the three checks as a job of its own in ci.yml', function (): void {
     // Read the template's own workflow
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 
     // Expect no job under the delivered names, and no step running the delivered scripts
     expect($workflow)->not->toContain('Synced files (')
         ->and($workflow)->not->toContain('Mutation instrument (')
+        ->and($workflow)->not->toContain('Registered patches (')
+        ->and($workflow)->not->toContain('check-registered-patches.mjs')
         ->and($workflow)->not->toContain('check-synced-files.mjs')
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
