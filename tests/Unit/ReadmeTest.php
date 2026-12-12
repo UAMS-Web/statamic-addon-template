@@ -134,6 +134,18 @@ it('points the steps at apply-addon-settings.mjs, in plan mode and with --apply,
         ->and(readmeText())->not->toContain('The organization ruleset "main: required checks" must list');
 });
 
+it('says to enable Actions before the first pull request, and how to tell that it worked', function (): void {
+    // Read the generation steps, from their heading to the next one
+    $steps = explode('### 2. Add the add-on', explode('### 1. Generate and rename', readmeText())[1] ?? '')[0];
+
+    // Expect the step to sit among the generation steps, before the first pull request
+    expect($steps)->toContain("Enable Actions before the first pull request. Open the new repository's **Actions** tab")
+        // Expect what a missed step looks like, and the sign that it worked
+        ->and($steps)->toContain('starts no `pull_request` or `push` workflow runs')
+        ->and($steps)->toContain('the first pull request runs the `CI`, `Synced checks` and `Pull-request body checks` workflows beside CodeQL')
+        ->and($steps)->toContain('A pull request that runs only CodeQL means Actions is still off');
+});
+
 it('points every README anchor at a heading that exists', function (): void {
     // Collect the README's headings as GitHub anchors
     preg_match_all('/^#{2,4} (.+)$/m', readmeText(), $headings);

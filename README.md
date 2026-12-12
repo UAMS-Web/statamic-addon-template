@@ -32,7 +32,8 @@ Developing against a host application is covered in [the development guide](docs
 ### 1. Generate and rename
 
 1. Use **Use this template** on GitHub to create the new repository.
-2. Replace every placeholder. This lists them, leaving out the synced rules and skills, which are never edited in an add-on:
+2. Enable Actions before the first pull request. Open the new repository's **Actions** tab, and where it shows a banner with a button to enable Actions, click it. Until then a repository generated from the template starts no `pull_request` or `push` workflow runs: on `UAMS-Web/aether-schema#6`, its first pull request, only CodeQL ran, and `CI` and `Synced checks` ran only when dispatched by hand. It worked when the Actions tab shows no such banner and the first pull request runs the `CI`, `Synced checks` and `Pull-request body checks` workflows beside CodeQL. A pull request that runs only CodeQL means Actions is still off. Do not rely on the `actions/permissions` endpoint to tell: it has been read only after the banner was dealt with, where it reported `enabled: true`, so whether it reports the off state is not known.
+3. Replace every placeholder. This lists them, leaving out the synced rules and skills, which are never edited in an add-on:
 
    ```bash
    grep -rniE "addon[-_ ]?template" --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.claude --exclude-dir=.agents --exclude-dir=.cursor --exclude=package-lock.json --exclude=composer.lock .
@@ -50,11 +51,11 @@ Developing against a host application is covered in [the development guide](docs
    - `tests/Feature/HostRegistersAddonTest.php`: the namespace and package name.
    - `docs/wiki/`: every page, and the repository name and version in `_Footer.md`, `_Sidebar.md` and `Home.md`.
    - `.github/workflows/ci.yml`: keep the `RUN_REMOTE_CI` gate on every job: a generated add-on is public, where it does nothing while the variable is unset, and `scripts/remote-ci-gate.test.mjs` fails if a job lacks it.
-3. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.35 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
-4. Replace the seed entry in `docs/DECISIONS.md` with the add-on's own first decision, or keep it and add yours after it. The decision-log guard needs at least one entry.
-5. Run `composer install`, which installs the dependencies, applies the patches in `patches.json` and sets `core.hooksPath` to `.githooks`. Then run `composer update --lock` if `composer.lock` needs to follow the new name.
-6. Run `npm ci` after `composer install` (`@statamic/cms` is a `file:` link into `vendor/`), then `composer ci` and `npm run test:scripts`.
-7. Apply the repository settings and its ruleset with the command in [Apply the repository settings](#4-apply-the-repository-settings), and do the steps it leaves for a person (the wiki's first page among them) from [What the command leaves for a person](#5-what-the-command-leaves-for-a-person).
+4. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.35 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
+5. Replace the seed entry in `docs/DECISIONS.md` with the add-on's own first decision, or keep it and add yours after it. The decision-log guard needs at least one entry.
+6. Run `composer install`, which installs the dependencies, applies the patches in `patches.json` and sets `core.hooksPath` to `.githooks`. Then run `composer update --lock` if `composer.lock` needs to follow the new name.
+7. Run `npm ci` after `composer install` (`@statamic/cms` is a `file:` link into `vendor/`), then `composer ci` and `npm run test:scripts`.
+8. Apply the repository settings and its ruleset with the command in [Apply the repository settings](#4-apply-the-repository-settings), and do the steps it leaves for a person (the wiki's first page among them) from [What the command leaves for a person](#5-what-the-command-leaves-for-a-person).
 
 ### 2. Add the add-on
 
