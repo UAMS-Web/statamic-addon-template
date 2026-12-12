@@ -111,14 +111,17 @@ it('carries none of the three checks as a job of its own in ci.yml', function ()
         ->and($workflow)->not->toContain('check-mutation-instrument.php');
 });
 
-it('says the call passes mutate: false and how an add-on turns the mutate job on', function (): void {
+it('says the call passes mutate: false and mutate-ignore: true, and how an add-on turns the mutate job on', function (): void {
     // Read the workflow, so a change to the call there fails here
     $workflow = (string) file_get_contents(dirname(__DIR__, 2).'/.github/workflows/ci.yml');
 
-    // Expect the call to turn the job off, and the README to name the input and what deleting it does
+    // Expect the call to turn the mutation pass off and keep the annotation audit on, and the README
+    // to name both inputs and what deleting them does
     expect($workflow)->toContain('mutate: false')
+        ->and($workflow)->toContain('mutate-ignore: true')
         ->and(readmeText())->toContain('passes `mutate: false`')
-        ->and(readmeText())->toContain('delete that input');
+        ->and(readmeText())->toContain('passes `mutate-ignore: true`')
+        ->and(readmeText())->toContain('delete both inputs');
 });
 
 it('points the steps at apply-addon-settings.mjs, in plan mode and with --apply, and lists what it leaves', function (): void {
