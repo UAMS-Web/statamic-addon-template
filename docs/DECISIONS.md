@@ -45,3 +45,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** A condition on the repository name: a rename of the template's name through a generated repository's files could carry the skip into it. Filling in the skeletons so that they pass: the placeholder text is what an add-on replaces. Removing the step from the template's copy: the add-ons would not inherit it.
 
 **Companion.** `UAMS-Web/statamic-addon-template#134`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#197)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`, as every repository of the organization does.
+
+**Why.** `uams-web/patches-statamic-cms` pins an exact 6.43 release and the version in use is 6.43 or later, so nothing tested the older releases the constraint allowed.
+
+**Rejected.** Keeping `^6.35`: a floor no run installs is a promise nothing checks.
+
+**Companion.** `UAMS-Web/statamic-addon-template#197`.
+
+## 2026-12-14: Pest also runs on Windows (#201)
+
+**Decision.** The chain's `pest` job runs on `windows-latest` as well as `ubuntu-latest` (`windows-jobs: pest`). No job runs on macOS, and every other job stays on Linux. Add-ons already generated from the template keep their own workflow.
+
+**Why.** Two failures of parallel Pest workers happen only on Windows (`UAMS-Web/aether-logo-list#89`, `UAMS-Web/aether-multisite-forms#126`), and Ubuntu cannot reproduce either.
+
+**Rejected.** Linux only, which leaves both guards untested where they matter. Windows and macOS legs: no failure that only macOS shows is on record.
+
+**Companion.** `UAMS-Web/statamic-addon-template#201`.
