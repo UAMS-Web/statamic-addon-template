@@ -23,7 +23,7 @@ The starting point for new UAMS Statamic add-ons. It is a GitHub template reposi
 
 ## Requirements
 
-The template targets PHP 8.4 or later and Statamic 6.35 or later, matching `composer.json`. An add-on's own README states its floors the same way, and `tests/Unit/ReadmeTest.php` fails when they drift from `composer.json`.
+The template targets PHP 8.4 or later and Statamic 6.43.2 or later, matching `composer.json`. An add-on's own README states its floors the same way, and `tests/Unit/ReadmeTest.php` fails when they drift from `composer.json`.
 
 Developing against a host application is covered in [the development guide](docs/DEVELOPMENT.md), and the Packagist and Marketplace steps in [the submission checklist](docs/SUBMISSION.md).
 
@@ -51,7 +51,7 @@ Developing against a host application is covered in [the development guide](docs
    - `tests/Feature/HostRegistersAddonTest.php`: the namespace and package name.
    - `docs/wiki/`: every page, and the repository name and version in `_Footer.md`, `_Sidebar.md` and `Home.md`.
    - `.github/workflows/ci.yml`: keep the `RUN_REMOTE_CI` gate on every job: a generated add-on is public, where it does nothing while the variable is unset, and `scripts/remote-ci-gate.test.mjs` fails if a job lacks it.
-4. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.35 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
+4. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.43.2 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
 5. Replace the seed entry in `docs/DECISIONS.md` with the add-on's own first decision, or keep it and add yours after it. The decision-log guard needs at least one entry.
 6. Run `composer install`, which installs the dependencies, applies the patches in `patches.json` and sets `core.hooksPath` to `.githooks`. Then run `composer update --lock` if `composer.lock` needs to follow the new name.
 7. Run `npm ci` after `composer install` (`@statamic/cms` is a `file:` link into `vendor/`), then `composer ci` and `npm run test:scripts`.
