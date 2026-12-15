@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "227004e3b3e6c49d53a262a21e517b84",
+    "content-hash": "4114bbe085cf8fa1001a9ad8468ebb43",
     "packages": [
         {
             "name": "ajthinking/archetype",
