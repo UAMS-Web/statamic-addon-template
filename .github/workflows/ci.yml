@@ -141,10 +141,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      # `@statamic/cms` is a `file:` link into `vendor/statamic/cms`, so `npm ci` needs Composer's
-      # install first.
-      - uses: ./.github/actions/setup
-
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
@@ -167,10 +163,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      # `@statamic/cms` is a `file:` link into `vendor/statamic/cms`, so `npm ci` needs Composer's
-      # install first.
-      - uses: ./.github/actions/setup
-
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
