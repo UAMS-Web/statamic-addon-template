@@ -83,11 +83,13 @@ it('points the development guide at the README paragraph on the namespace', func
         ->toContain('(../README.md#1-generate-and-rename)');
 });
 
-it('says the sync delivers the registered-patches job, the chain runs the synced-files and mutation-instrument checks, and no restore is needed', function (): void {
-    // Expect the delivered file to be named with its one job
-    expect(readmeText())->toContain('The sync delivers `.github/workflows/synced-checks.yml`, which carries the `Registered patches (every declared patch is recorded)` job.')
-        // Expect both other checks to be placed in the chain, not in the delivered file
-        ->and(readmeText())->toContain('The synced-files and mutation-instrument checks are not in that file: the shared chain that `ci.yml` calls runs them')
+it('says the chain runs the synced-files, registered-patches and mutation-instrument checks, and no restore is needed', function (): void {
+    // Expect all three checks to be placed in the chain
+    expect(readmeText())->toContain('The shared chain that `ci.yml` calls runs the synced-files, registered-patches and mutation-instrument checks.')
+        ->and(readmeText())->toContain('the registered-patches check is a step of that job')
+        // Expect no mention of the retired workflow, which the sync no longer delivers
+        ->and(readmeText())->not->toContain('synced-checks.yml')
+        ->and(readmeText())->not->toContain('`Synced checks`')
         ->and(readmeText())->toContain('`checks / Synced files (no hand-edited rules or skills) (<operating system>)`')
         // Expect the instrument check to be tied to the mutation job, which this template turns off
         ->and(readmeText())->toContain('so a caller passing `mutate: false`, as this template does, skips it')
@@ -145,7 +147,7 @@ it('says to enable Actions before the first pull request, and how to tell that i
     expect($steps)->toContain("Enable Actions before the first pull request. Open the new repository's **Actions** tab")
         // Expect what a missed step looks like, and the sign that it worked
         ->and($steps)->toContain('starts no `pull_request` or `push` workflow runs')
-        ->and($steps)->toContain('the first pull request runs the `CI`, `Synced checks` and `Pull-request body checks` workflows beside CodeQL')
+        ->and($steps)->toContain('the first pull request runs the `CI` and `Pull-request body checks` workflows beside CodeQL')
         ->and($steps)->toContain('A pull request that runs only CodeQL means Actions is still off');
 });
 
