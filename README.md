@@ -5,6 +5,7 @@ The starting point for new UAMS Statamic add-ons. It is a GitHub template reposi
 ## What is in it
 
 - `composer.json` with a placeholder name and namespace, and a `src/ServiceProvider.php` stub.
+- `LICENSE`, the MIT license, which `composer.json` declares as `"license": "MIT"`. Every add-on built from the template keeps it.
 - A Pest and Orchestra Testbench scaffold: `tests/Unit` boots nothing, `tests/Integration` boots a minimal Statamic through `tests/TestCase.php`.
 - Tool configuration: `phpunit.xml`, `pint.json`, `rector.php` and `rector-sweep.php`, `phpstan.neon.dist`, `vite.config.js` and `vitest.config.js`. The committed `resources/dist` is the build of two empty Control Panel entry files.
 - The generic guards in `scripts/`, with their tests, and `patches.json`, which applies patches from the `uams-web/patches-*` packages.
@@ -18,7 +19,6 @@ The starting point for new UAMS Statamic add-ons. It is a GitHub template reposi
 
 ## What is deliberately left out
 
-- **`LICENSE`**, and the `license` field in `composer.json`. The choice waits on the general decision from UAMS legal in [`UAMS-Web/uams-statamic#261`](https://github.com/UAMS-Web/uams-statamic/issues/261).
 - `docs/SPEC.md`, the add-on's wiki pages and the add-on's own code.
 
 ## Requirements
@@ -51,7 +51,7 @@ Developing against a host application is covered in [the development guide](docs
    - `tests/Feature/HostRegistersAddonTest.php`: the namespace and package name.
    - `docs/wiki/`: every page, and the repository name and version in `_Footer.md`, `_Sidebar.md` and `Home.md`.
    - `.github/workflows/ci.yml`: keep the `RUN_REMOTE_CI` gate on every job: a generated add-on is public, where it does nothing while the variable is unset, and `scripts/remote-ci-gate.test.mjs` fails if a job lacks it.
-4. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.43.2 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; `tests/Unit/ReadmeTest.php` checks all of it. Once the add-on has a license, the README names it and links `LICENSE`.
+4. Replace this README with the add-on's own. It has to state `PHP 8.4 or later` and `Statamic 6.43.2 or later` (the floors in `composer.json`), show `composer require uams-web/statamic-addon-template` with the add-on's package name, and link `docs/DEVELOPMENT.md` and `docs/SUBMISSION.md`; It also keeps this README's `## License` section, which names MIT and links `LICENSE`. `tests/Unit/ReadmeTest.php` checks all of it.
 5. Replace the seed entry in `docs/DECISIONS.md` with the add-on's own first decision, or keep it and add yours after it. The decision-log guard needs at least one entry.
 6. Run `composer install`, which installs the dependencies, applies the patches in `patches.json` and sets `core.hooksPath` to `.githooks`. Then run `composer update --lock` if `composer.lock` needs to follow the new name.
 7. Run `npm ci` after `composer install` (`@statamic/cms` is a `file:` link into `vendor/`), then `composer ci` and `npm run test:scripts`.
@@ -90,8 +90,11 @@ node .claude/skills/repository-settings/scripts/apply-addon-settings.mjs UAMS-We
 - **Add the repository to the sync's manifest and dispatch the sync**, as in [Onboard to the sync](#3-onboard-to-the-sync).
 - **Create the wiki's first page, before the add-on's first release.** In the new repository, open the Wiki tab, choose *Create the first page* and save it. A repository generated from the template does not get a wiki, and the wiki's git repository does not exist until a first page does, so `publish-wiki.yml` fails on its push without it. The first publish replaces that page with `docs/wiki/`. Before that release, fill in or delete every skeleton page and give each page that stays a `Written against` line: the publish run fails while a page holds template text or is behind the release. Also restrict wiki editing to collaborators (*Settings*, *Features*), since a publish overwrites browser edits. The `github-wiki` skill has the detail. Delete `publish-wiki.yml` and `docs/wiki/` if the add-on will have no wiki.
 - **Tags, releases and Packagist**, per [the submission checklist](docs/SUBMISSION.md).
-- A `LICENSE` and `composer.json`'s `license` field, once `UAMS-Web/uams-statamic#261` is decided.
 
 ## Keeping the tooling separable
 
 The generic tooling is meant to move into the sync later, so it sits in plain files (`scripts/`, the configuration files, `.github/`) with nothing in them specific to an add-on. Keep it that way: add-on logic goes in `src/` and `tests/`, not in the tooling.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

@@ -49,12 +49,17 @@ it('states the statamic/cms floor that composer.json requires', function (): voi
     expect(readmeText())->toContain('Statamic '.$floor.' or later');
 });
 
-it('names the license that composer.json declares, once it declares one', function (): void {
-    // Read the declared license, which the template leaves out until UAMS legal decides (uams-statamic#261)
-    $license = readmeComposerManifest()['license'] ?? null;
+it('names the license that composer.json declares and links the file', function (): void {
+    // Read the declared license
+    $license = readmeComposerManifest()['license'] ?? '';
 
-    // Expect the README to name the license and point at the file, or no license to be declared
-    expect($license === null || str_contains(readmeText(), $license.'. See [`LICENSE`](LICENSE)'))->toBeTrue();
+    // Expect a declared license that the README names and points at the file for
+    expect($license)->not->toBeEmpty()
+        ->and(readmeText())->toContain($license.'. See [`LICENSE`](LICENSE)');
+});
+
+it('ships the license file the README links', function (): void {
+    expect(dirname(__DIR__, 2).'/LICENSE')->toBeFile();
 });
 
 it('requires the package by the name composer.json gives it', function (): void {
