@@ -65,3 +65,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Linux only, which leaves both guards untested where they matter. Windows and macOS legs: no failure that only macOS shows is on record.
 
 **Companion.** `UAMS-Web/statamic-addon-template#201`.
+
+## 2026-12-23: The template and every add-on built from it are MIT-licensed (#239)
+
+**Decision.** The repository carries the MIT license in `LICENSE`, copyright UAMS Web Services, and `composer.json` declares `"license": "MIT"`. An add-on generated from the template keeps both. This replaces "It has no `LICENSE`, and `composer.json` has no `license` field" in the 2026-10-14 entry.
+
+**Why.** The operator ruled on 2026-12-23 that the Aether add-ons are licensed under MIT. The template is where every add-on starts, so the license lands here first.
+
+**Rejected.** Leaving the license to each add-on: every add-on would repeat the same change, and one generated in between would start without a license.
+
+**Companion.** `UAMS-Web/statamic-addon-template#239`.
