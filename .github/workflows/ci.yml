@@ -2,8 +2,8 @@ name: CI
 
 # This workflow calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the jobs that
 # chain does not provide, plus the one job a ruleset requires, `CI`. The chain (Composer validate,
-# synced files, no-emoji, aggregate-needs, Pint, Rector, PHPStan, mutate-ignore, Pest; mutate is
-# off here) lives in that repository; its checks report as `checks / <job name> (<operating system>)`.
+# synced files, no-emoji, aggregate-needs, Pint, Rector, PHPStan, mutate-ignore, Pest, the highest
+# `statamic/cms`; mutate is off here) lives in that repository; its checks report as `checks / <job name> (<operating system>)`.
 # The
 # `.claude/skills/code-quality/templates/ci.yml` template in UAMS-Web/uams-claude-skills is the
 # form this file adopts (UAMS-Web/uams-claude-skills#492). The jobs below the call are this
@@ -93,6 +93,13 @@ jobs:
       # source. It never gates. `tests/Unit` boots nothing; no other directory is measured yet.
       changed-tests: true
       changed-tests-paths: tests/Unit
+      # Runs Larastan and Pest against the newest `statamic/cms` the constraint allows, with its
+      # dependencies raised to match, which is what a fresh host installs: a change in a release
+      # newer than the lock (such as a property `Statamic\Forms\Form` gained in v6.45.0,
+      # UAMS-Web/aether-lms#36) fails here before a host finds it. Where the add-on requires the
+      # dev-only `uams-web/patches-statamic-cms`, the job drops it first. Reports as
+      # `checks / Compatibility highest statamic/cms (ubuntu-latest)`.
+      compatibility-highest: true
 
   # Not in the chain: the repository's decision log has an order a person can break by hand.
   decision-log:
@@ -224,15 +231,13 @@ jobs:
   # Pest) against the others:
   #   - lowest: the lowest `statamic/cms` the constraint allows, with the dependencies it needs
   #     pulled to their lowest, so an API newer than the declared floor fails here.
-  #   - highest: the newest `statamic/cms` the constraint allows, with its dependencies raised to
-  #     match, which is what a fresh host installs; a change in a release newer than the lock
-  #     (such as a property `Statamic\Forms\Form` gained in v6.45.0, UAMS-Web/aether-lms#36)
-  #     fails here before a host finds it.
   #   - php85: the locked dependencies on PHP 8.5.
+  # The newest `statamic/cms` the constraint allows runs in the chain (`compatibility-highest` in
+  # the call above), not here.
   # The lowest bound is derived from the constraint in `composer.json`, never written here, so
   # raising the floor (when code starts to need a newer `statamic/cms` API) moves this leg with it.
   # Check names carry no version number, so a version bump does not rename a check.
-  # Only the `statamic/cms` dependency closure is lowered or raised; the dev tooling stays locked.
+  # Only the `statamic/cms` dependency closure is lowered; the dev tooling stays locked.
   # The update rewrites `composer.lock` in the runner only.
   # Separate jobs rather than one matrix job: a job skipped by the RUN_REMOTE_CI gate is skipped
   # before a matrix expands, so it would report the literal name `Compatibility (${{ matrix.name }})`
@@ -253,43 +258,6 @@ jobs:
       # rule out. Nothing installed here ships; every other install still blocks them.
       - name: Lower statamic/cms and its dependencies to their lowest allowed versions
         run: composer update statamic/cms --prefer-lowest --with-all-dependencies --no-security-blocking --no-interaction --no-progress
-
-      - name: Show the resolved statamic/cms
-        run: composer show statamic/cms | grep -E '^(name|versions)'
-
-      - run: composer stan
-      - run: composer test
-
-  compatibility-highest:
-    name: Compatibility (highest statamic/cms)
-    runs-on: ubuntu-latest
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: vars.RUN_REMOTE_CI != 'false'
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
-        with:
-          php-version: '8.4'
-
-      # An add-on that requires the dev-only `uams-web/patches-statamic-cms` is held at the locked
-      # `statamic/cms`, because that package requires the exact release its patches fit. A host
-      # never installs it (it is `require-dev`, and `patches.json` is read from the root package
-      # only), so this step drops it and its `statamic/cms` patches, and locks the rest again,
-      # before raising: what remains is what a host runs. Where the package is not required, as in
-      # the template itself, the step changes nothing and says so.
-      - name: Drop the dev-only statamic/cms patches that pin the locked release
-        run: |
-          if ! php -r '$c = json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR); exit(isset($c["require-dev"]["uams-web/patches-statamic-cms"]) ? 0 : 1);'; then
-            echo "uams-web/patches-statamic-cms is not required; nothing to drop."
-            exit 0
-          fi
-          php -r '$f = "patches.json"; $d = json_decode(file_get_contents($f), true, 512, JSON_THROW_ON_ERROR); unset($d["patches"]["statamic/cms"]); file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n");'
-          composer remove --dev uams-web/patches-statamic-cms --no-update --no-interaction
-          composer patches-relock --no-interaction
-
-      - name: Raise statamic/cms and its dependencies to their newest allowed versions
-        run: composer update statamic/cms --with-all-dependencies --no-interaction --no-progress
 
       - name: Show the resolved statamic/cms
         run: composer show statamic/cms | grep -E '^(name|versions)'
@@ -321,7 +289,7 @@ jobs:
   # otherwise fail on those skips and block every merge, where the switch means "nothing ran".
   ci:
     name: CI
-    needs: [checks, decision-log, audit, scripts, spell, built-assets, parallel-safe, compatibility-lowest, compatibility-highest, compatibility-php85]
+    needs: [checks, decision-log, audit, scripts, spell, built-assets, parallel-safe, compatibility-lowest, compatibility-php85]
     if: always() && vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
